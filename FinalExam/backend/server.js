@@ -4,8 +4,10 @@ const cors = require("cors");
 const dotenv = require("dotenv");
 const path = require("path");
 const session = require("express-session");
+const bcrypt = require("bcryptjs");
 
 const connectDB = require("./config/db");
+const User = require("./models/User");
 
 dotenv.config();
 
@@ -16,7 +18,6 @@ const PORT = process.env.PORT || 5000;
 // MIDDLEWARE
 // ===================================
 app.use(cors());
-
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -44,6 +45,37 @@ app.use(session({
         sameSite: "lax"
     }
 }));
+
+// ===================================
+// CREATE DEFAULT ADMIN
+// ===================================
+async function createDefaultAdmin() {
+    try {
+        const username = process.env.ADMIN_USERNAME || "admin";
+        const password = process.env.ADMIN_PASSWORD || "123";
+
+        const existingAdmin = await User.findOne({ username });
+
+        if (existingAdmin) {
+            console.log("Admin account already exists!");
+            return;
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        await User.create({
+            username,
+            password: hashedPassword,
+            role: "admin",
+            isActive: true
+        });
+
+        console.log("Default admin account created!");
+    } catch (error) {
+        console.error("CREATE ADMIN ERROR:", error);
+        throw error;
+    }
+}
 
 // ===================================
 // REST API ROUTES
@@ -91,8 +123,6 @@ app.post("/web/login", async (req, res) => {
             });
         }
 
-        const User = require("./models/User");
-
         const user = await User.findOne({
             username: username.trim(),
             isActive: true
@@ -104,12 +134,7 @@ app.post("/web/login", async (req, res) => {
             });
         }
 
-        const bcrypt = require("bcryptjs");
-
-        const isMatch = await bcrypt.compare(
-            password,
-            user.password
-        );
+        const isMatch = await bcrypt.compare(password, user.password);
 
         if (!isMatch) {
             return res.status(401).render("login", {
@@ -186,9 +211,7 @@ app.get("/logout", (req, res) => {
 // ADMIN WEBSITE ROUTES
 // ===================================
 app.use("/", require("./routes/webRoutes"));
-
 app.use("/", require("./routes/attendanceWebRoutes"));
-
 app.use("/", require("./routes/requestWebRoutes"));
 
 // ===================================
@@ -221,6 +244,9 @@ app.use((error, req, res, next) => {
 async function startServer() {
     try {
         await connectDB();
+
+        // Tạo tài khoản Admin nếu chưa tồn tại
+        await createDefaultAdmin();
 
         app.listen(PORT, () => {
             console.log("==================================");

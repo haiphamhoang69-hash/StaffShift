@@ -1,7 +1,7 @@
 
 import axios from "axios";
 
-const API_URL = "http://192.168.20.114:5000/api";
+const API_URL = "https://staffshift-3q4b.onrender.com/api";
 
 const api = axios.create({
   baseURL: API_URL,
