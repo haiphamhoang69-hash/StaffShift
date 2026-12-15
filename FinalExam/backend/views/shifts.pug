@@ -1,0 +1,90 @@
+
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Quản lý ca làm việc - Staff Shift
+        link(rel="stylesheet" href="/css/dashboard.css")
+        link(rel="stylesheet" href="/css/employees.css")
+
+    body
+        .sidebar
+            .brand
+                span 🕒
+                h2 STAFF SHIFT
+
+            .menu
+                a(href="/dashboard") 🏠 Tổng quan
+                a(href="/employees") 👥 Nhân viên
+                a.active(href="/shifts") 📅 Ca làm việc
+                a(href="/attendance") 📋 Chấm công
+                a(href="/requests") 🔄 Yêu cầu
+
+            .logout
+                a(href="/logout") 🚪 Đăng xuất
+
+        main.content
+            header.topbar
+                div
+                    h1 Quản lý ca làm việc
+                    p Phân công và theo dõi lịch làm việc của nhân viên
+
+                .account
+                    span.avatar 👤
+                    div
+                        strong= user.username
+                        small Quản trị viên
+
+            section.employee-box
+                .box-header
+                    h2 Danh sách ca làm việc
+                    a.add-button(href="/shifts/new") + Thêm ca làm việc
+
+                .table-wrapper
+                    table
+                        thead
+                            tr
+                                th STT
+                                th Nhân viên
+                                th Tên ca
+                                th Ngày làm
+                                th Bắt đầu
+                                th Kết thúc
+                                th Trạng thái
+                                th Thao tác
+
+                        tbody
+                            if shifts && shifts.length > 0
+                                each shift, index in shifts
+                                    tr
+                                        td= index + 1
+                                        td= shift.employeeName
+                                        td= shift.shiftName
+                                        td= shift.date
+                                        td= shift.startTime
+                                        td= shift.endTime
+                                        td
+                                            if shift.status === "scheduled"
+                                                span.status Đã lên lịch
+                                            else if shift.status === "completed"
+                                                span.status Hoàn thành
+                                            else
+                                                span.status Đã hủy
+
+                                        td.actions
+                                            if shift.status === "scheduled"
+                                                a.edit(href="/shifts/edit/" + shift._id) Sửa
+
+                                                form(
+                                                    method="POST"
+                                                    action="/shifts/cancel/" + shift._id
+                                                    onsubmit="return confirm('Bạn có chắc chắn muốn hủy ca làm việc này?')"
+                                                )
+                                                    button.delete(type="submit") Hủy ca
+                                            else
+                                                span Không có thao tác
+
+                            else
+                                tr
+                                    td.empty(colspan="8") Chưa có ca làm việc nào.

@@ -1,0 +1,94 @@
+
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Lịch sử chấm công - Staff Shift
+    link(rel="stylesheet" href="/css/dashboard.css")
+    link(rel="stylesheet" href="/css/my-attendance.css")
+
+  body
+    aside.sidebar
+      .brand
+        span 🕒
+        h2 STAFF SHIFT
+
+      nav.menu
+        a(href="/dashboard") 🏠 Tổng quan
+        a(href="/my-shifts") 📅 Ca làm của tôi
+        a.active(href="/my-attendance") 📋 Lịch sử chấm công
+        a(href="/my-requests") 🔄 Yêu cầu của tôi
+
+      .logout
+        a(href="/logout") 🚪 Đăng xuất
+
+    main.content
+      header.topbar
+        div
+          h2 Lịch sử chấm công
+          p Theo dõi thời gian làm việc của bạn
+        .account
+          span Xin chào, #{user.username}
+
+      section.attendance-container
+        .page-heading
+          h1 📋 Lịch sử chấm công
+          p Xem lại thời gian vào ca và tan ca của bạn.
+
+        .employee-info
+          div
+            span Nhân viên
+            strong= employee.fullName
+          div
+            span Chức vụ
+            strong= employee.position || "Nhân viên"
+
+        .table-card
+          .table-heading
+            h3 Danh sách chấm công
+            span #{attendances.length} bản ghi
+
+          .table-wrapper
+            table
+              thead
+                tr
+                  th STT
+                  th Ca làm
+                  th Ngày
+                  th Giờ vào
+                  th Giờ ra
+                  th Trạng thái
+
+              tbody
+                if attendances.length > 0
+                  each attendance, index in attendances
+                    tr
+                      td= index + 1
+                      td= attendance.shiftId ? attendance.shiftId.shiftName : "Ca làm"
+                      td
+                        if attendance.checkIn && attendance.checkIn.time
+                          = new Date(attendance.checkIn.time).toLocaleDateString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh"})
+                        else
+                          | -
+                      td
+                        if attendance.checkIn && attendance.checkIn.time
+                          = new Date(attendance.checkIn.time).toLocaleTimeString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh"})
+                        else
+                          | Chưa vào ca
+                      td
+                        if attendance.checkOut && attendance.checkOut.time
+                          = new Date(attendance.checkOut.time).toLocaleTimeString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh"})
+                        else
+                          | Chưa tan ca
+                      td
+                        if attendance.status === "present"
+                          span.status.present Có mặt
+                        else if attendance.status === "late"
+                          span.status.late Đi trễ
+                        else
+                          span.status.absent Vắng mặt
+                else
+                  tr
+                    td.empty-data(colspan="6")
+                      | Bạn chưa có dữ liệu chấm công.

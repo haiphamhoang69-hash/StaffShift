@@ -1,0 +1,79 @@
+
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Ca làm của tôi - Staff Shift
+    link(rel="stylesheet" href="/css/dashboard.css")
+    link(rel="stylesheet" href="/css/my-shifts.css")
+
+  body
+    aside.sidebar
+      .brand
+        span 🕒
+        h2 STAFF SHIFT
+
+      nav.menu
+        a(href="/dashboard") 🏠 Tổng quan
+        a.active(href="/my-shifts") 📅 Ca làm của tôi
+        a(href="/my-attendance") 📋 Lịch sử chấm công
+        a(href="/my-requests") 🔄 Yêu cầu của tôi
+
+      .logout
+        a(href="/logout") 🚪 Đăng xuất
+
+    main.content
+      header.topbar
+        div
+          h2 Ca làm của tôi
+          p Theo dõi lịch làm việc được phân công
+        .account
+          span Xin chào, #{user.username}
+
+      section.shift-container
+        .page-heading
+          h1 📅 Lịch làm việc của tôi
+          p Xem ngày làm, thời gian và trạng thái từng ca.
+
+        .employee-info
+          div
+            span Nhân viên
+            strong= employee.fullName
+          div
+            span Chức vụ
+            strong= employee.position || "Nhân viên"
+
+        .shift-list
+          if shifts.length > 0
+            each shift, index in shifts
+              .shift-card
+                .shift-number
+                  span CA
+                  strong= index + 1
+
+                .shift-information
+                  h3= shift.shiftName
+                  p
+                    strong Ngày làm:
+                    |  #{new Date(shift.date).toLocaleDateString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh"})}
+                  p
+                    strong Thời gian:
+                    |  #{shift.startTime} - #{shift.endTime}
+                  if shift.note
+                    p
+                      strong Ghi chú:
+                      |  #{shift.note}
+
+                .shift-status
+                  if shift.status === "scheduled"
+                    span.status.scheduled Đã phân công
+                  else if shift.status === "completed"
+                    span.status.completed Đã hoàn thành
+                  else
+                    span.status.cancelled Đã hủy
+          else
+            .empty-state
+              span 📭
+              h3 Chưa có ca làm việc
+              p Hiện tại bạn chưa được Admin phân công ca làm nào.

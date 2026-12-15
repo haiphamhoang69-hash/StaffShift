@@ -1,0 +1,170 @@
+
+.shift-container {
+    padding: 25px;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    color: #243247;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #7b8798;
+}
+
+.employee-info {
+    display: flex;
+    gap: 40px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.employee-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.employee-info span {
+    color: #7b8798;
+    font-size: 13px;
+}
+
+.employee-info strong {
+    color: #243247;
+}
+
+.shift-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.shift-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 18px;
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.shift-number {
+    width: 52px;
+    height: 58px;
+    flex-shrink: 0;
+    background: #eaf2ff;
+    color: #3978d4;
+    border-radius: 10px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.shift-number span {
+    font-size: 11px;
+}
+
+.shift-number strong {
+    font-size: 21px;
+}
+
+.shift-information {
+    flex: 1;
+    min-width: 0;
+}
+
+.shift-information h3 {
+    color: #243247;
+    margin-bottom: 12px;
+}
+
+.shift-information p {
+    color: #687589;
+    margin: 8px 0;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+.shift-information p strong {
+    color: #344054;
+}
+
+.shift-status {
+    margin-left: auto;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.status.scheduled {
+    color: #2468bd;
+    background: #e7f1ff;
+}
+
+.status.completed {
+    color: #218653;
+    background: #e1f7eb;
+}
+
+.status.cancelled {
+    color: #c0392b;
+    background: #fde8e7;
+}
+
+.empty-state {
+    grid-column: 1 / -1;
+    text-align: center;
+    background: white;
+    padding: 55px 20px;
+    border-radius: 12px;
+}
+
+.empty-state span {
+    font-size: 42px;
+}
+
+.empty-state h3 {
+    color: #29374b;
+    margin: 12px 0;
+}
+
+.empty-state p {
+    color: #8792a3;
+}
+
+@media (max-width: 900px) {
+    .shift-list {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 600px) {
+    .shift-container {
+        padding: 15px;
+    }
+
+    .employee-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .shift-card {
+        flex-wrap: wrap;
+    }
+}

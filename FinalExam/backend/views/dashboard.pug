@@ -1,0 +1,71 @@
+
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Dashboard - Staff Shift
+        link(rel="stylesheet" href="/css/dashboard.css")
+    body
+        .sidebar
+            .brand
+                span 🕒
+                h2 STAFF SHIFT
+            .menu
+                a.active(href="/dashboard") 🏠 Tổng quan
+                if user.role === "admin"
+                    a(href="/employees") 👥 Nhân viên
+                    a(href="/shifts") 📅 Ca làm việc
+                    a(href="/attendance") 📋 Chấm công
+                    a(href="/requests") 🔄 Yêu cầu
+                else
+                    a(href="/my-shifts") 📅 Ca làm của tôi
+                    a(href="/my-attendance") 📋 Lịch sử chấm công
+                    a(href="/my-requests") 🔄 Yêu cầu của tôi
+            .logout
+                a(href="/logout") 🚪 Đăng xuất
+
+        main.content
+            header.topbar
+                div
+                    h1 Tổng quan
+                    p Hệ thống quản lý ca làm việc
+                .account
+                    span.avatar 👤
+                    div
+                        strong= user.username
+                        small= user.role === "admin" ? "Quản trị viên" : "Nhân viên"
+
+            section.welcome
+                h2 Xin chào, #{user.username}!
+                p Chào mừng bạn đến với hệ thống Staff Shift.
+
+            section.stats
+                .stat-card
+                    .stat-icon.blue 👥
+                    h3 Nhân viên
+                    p Quản lý thông tin nhân viên
+                .stat-card
+                    .stat-icon.orange 📅
+                    h3 Ca làm việc
+                    p Theo dõi và phân công ca
+                .stat-card
+                    .stat-icon.green 📋
+                    h3 Chấm công
+                    p Theo dõi giờ vào và ra
+                .stat-card
+                    .stat-icon.purple 🔄
+                    h3 Yêu cầu
+                    p Đổi ca và xin nghỉ phép
+
+            section.info
+                h2 Thông tin tài khoản
+                .info-row
+                    span Tên đăng nhập
+                    strong= user.username
+                .info-row
+                    span Vai trò
+                    strong= user.role === "admin" ? "Quản trị viên" : "Nhân viên"
+                .info-row
+                    span Trạng thái
+                    strong.active-text Đang hoạt động

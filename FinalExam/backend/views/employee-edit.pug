@@ -1,0 +1,65 @@
+
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Sửa nhân viên - Staff Shift
+        link(rel="stylesheet" href="/css/dashboard.css")
+        link(rel="stylesheet" href="/css/employees.css")
+    body
+        .sidebar
+            .brand
+                span 🕒
+                h2 STAFF SHIFT
+            .menu
+                a(href="/dashboard") 🏠 Tổng quan
+                a.active(href="/employees") 👥 Nhân viên
+                a(href="/shifts") 📅 Ca làm việc
+                a(href="/attendance") 📋 Chấm công
+                a(href="/requests") 🔄 Yêu cầu
+            .logout
+                a(href="/logout") 🚪 Đăng xuất
+
+        main.content
+            header.topbar
+                div
+                    h1 Sửa thông tin nhân viên
+                    p Cập nhật hồ sơ nhân viên
+
+            section.employee-box
+                h2.form-title Thông tin nhân viên
+
+                if error
+                    .message.error-message= error
+
+                form.employee-form(method="POST" action="/employees/edit/" + employee._id)
+                    .form-group
+                        label Họ và tên *
+                        input(type="text" name="fullName" value=employee.fullName required)
+
+                    .form-group
+                        label Số điện thoại
+                        input(type="tel" name="phone" value=employee.phone)
+
+                    .form-group
+                        label Email
+                        input(type="email" name="email" value=employee.email)
+
+                    .form-group
+                        label Chức vụ
+                        input(type="text" name="position" value=employee.position)
+
+                    .form-group
+                        label Địa chỉ
+                        input(type="text" name="address" value=employee.address)
+
+                    .form-group
+                        label Trạng thái
+                        select(name="status")
+                            option(value="active" selected=employee.status === "active") Đang làm
+                            option(value="inactive" selected=employee.status === "inactive") Đã nghỉ
+
+                    .form-actions
+                        a.cancel-button(href="/employees") Hủy
+                        button.save-button(type="submit") Cập nhật

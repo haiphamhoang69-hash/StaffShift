@@ -1,0 +1,123 @@
+
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Yêu cầu của tôi - Staff Shift
+    link(rel="stylesheet" href="/css/dashboard.css")
+    link(rel="stylesheet" href="/css/my-requests.css")
+
+  body
+    aside.sidebar
+      .brand
+        span 🕒
+        h2 STAFF SHIFT
+
+      nav.menu
+        a(href="/dashboard") 🏠 Tổng quan
+        a(href="/my-shifts") 📅 Ca làm của tôi
+        a(href="/my-attendance") 📋 Lịch sử chấm công
+        a.active(href="/my-requests") 🔄 Yêu cầu của tôi
+
+      .logout
+        a(href="/logout") 🚪 Đăng xuất
+
+    main.content
+      header.topbar
+        div
+          h2 Yêu cầu của tôi
+          p Gửi và theo dõi yêu cầu đổi ca, xin nghỉ phép
+        .account
+          span Xin chào, #{user.username}
+
+      section.request-container
+        .page-heading
+          h1 🔄 Yêu cầu của tôi
+          p Quản lý các yêu cầu liên quan đến lịch làm việc.
+
+        .form-card
+          h3 Tạo yêu cầu mới
+
+          form(method="POST" action="/my-requests")
+            .form-group
+              label(for="requestType") Loại yêu cầu
+              select#requestType(name="requestType" required)
+                option(value="") -- Chọn loại yêu cầu --
+                option(value="swap") Đổi ca làm việc
+                option(value="leave") Xin nghỉ phép
+
+            .form-group
+              label(for="shiftId") Ca làm việc
+              select#shiftId(name="shiftId" required)
+                option(value="") -- Chọn ca làm --
+                each shift in shifts
+                  option(value=shift._id) #{shift.shiftName} - #{new Date(shift.date).toLocaleDateString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh"})} (#{shift.startTime} - #{shift.endTime})
+
+            .form-group#targetEmployeeGroup
+              label(for="targetEmployeeId") Nhân viên muốn đổi ca
+              select#targetEmployeeId(name="targetEmployeeId")
+                option(value="") -- Chọn nhân viên --
+                each employeeItem in employees
+                  option(value=employeeItem._id)= employeeItem.fullName
+
+            .form-group
+              label(for="reason") Lý do
+              textarea#reason(name="reason" rows="4" required placeholder="Nhập lý do đổi ca hoặc xin nghỉ phép...")
+
+            button.btn-submit(type="submit") Gửi yêu cầu
+
+        .history-card
+          .history-heading
+            h3 Lịch sử yêu cầu
+            span #{requests.length} yêu cầu
+
+          if requests.length > 0
+            .request-list
+              each request in requests
+                .request-item
+                  .request-item-header
+                    div
+                      h4
+                        if request.requestType === "swap"
+                          | 🔄 Đổi ca làm việc
+                        else
+                          | 📝 Xin nghỉ phép
+
+                      span.request-date
+                        | #{new Date(request.createdAt).toLocaleString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh"})}
+
+                    if request.status === "pending"
+                      span.status.pending Đang chờ
+                    else if request.status === "approved"
+                      span.status.approved Đã duyệt
+                    else if request.status === "rejected"
+                      span.status.rejected Đã từ chối
+                    else
+                      span.status.cancelled Đã hủy
+
+                  p
+                    strong Ca làm:
+                    |  #{request.shiftId ? request.shiftId.shiftName : "Ca làm đã cập nhật"}
+
+                  if request.requestType === "swap"
+                    p
+                      strong Nhân viên đổi:
+                      |  #{request.targetEmployeeId ? request.targetEmployeeId.fullName : "Chưa xác định"}
+
+                  p
+                    strong Lý do:
+                    |  #{request.reason}
+
+                  if request.adminNote
+                    p.admin-note
+                      strong Ghi chú Admin:
+                      |  #{request.adminNote}
+
+          else
+            .empty-state
+              span 📭
+              h3 Chưa có yêu cầu nào
+              p Bạn chưa gửi yêu cầu đổi ca hoặc xin nghỉ phép.
+
+    script(src="/js/my-requests.js")

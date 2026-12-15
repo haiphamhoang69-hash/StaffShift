@@ -1,0 +1,78 @@
+
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Sửa ca làm việc - Staff Shift
+        link(rel="stylesheet" href="/css/dashboard.css")
+        link(rel="stylesheet" href="/css/employees.css")
+
+    body
+        .sidebar
+            .brand
+                span 🕒
+                h2 STAFF SHIFT
+
+            .menu
+                a(href="/dashboard") 🏠 Tổng quan
+                a(href="/employees") 👥 Nhân viên
+                a.active(href="/shifts") 📅 Ca làm việc
+                a(href="/attendance") 📋 Chấm công
+                a(href="/requests") 🔄 Yêu cầu
+
+            .logout
+                a(href="/logout") 🚪 Đăng xuất
+
+        main.content
+            header.topbar
+                div
+                    h1 Sửa ca làm việc
+                    p Cập nhật thông tin và lịch làm của nhân viên
+
+                .account
+                    span.avatar 👤
+                    div
+                        strong= user.username
+                        small Quản trị viên
+
+            section.employee-box
+                .box-header
+                    h2 Thông tin ca làm việc
+
+                form.employee-form(method="POST" action="/shifts/edit/" + shift._id)
+                    .form-group
+                        label(for="employeeId") Nhân viên
+                        select#employeeId(name="employeeId" required)
+                            each employee in employees
+                                option(
+                                    value=employee._id
+                                    selected=String(employee._id) === String(shift.employeeId)
+                                )= employee.fullName
+
+                    .form-group
+                        label(for="shiftName") Tên ca
+                        select#shiftName(name="shiftName" required)
+                            option(value="Ca sáng" selected=shift.shiftName === "Ca sáng") Ca sáng
+                            option(value="Ca chiều" selected=shift.shiftName === "Ca chiều") Ca chiều
+                            option(value="Ca tối" selected=shift.shiftName === "Ca tối") Ca tối
+
+                    .form-group
+                        label(for="date") Ngày làm
+                        input#date(type="date" name="date" value=shift.date required)
+
+                    .form-group
+                        label(for="startTime") Giờ bắt đầu
+                        input#startTime(type="time" name="startTime" value=shift.startTime required)
+
+                    .form-group
+                        label(for="endTime") Giờ kết thúc
+                        input#endTime(type="time" name="endTime" value=shift.endTime required)
+
+                    .form-group
+                        label(for="note") Ghi chú
+                        textarea#note(name="note" rows="3")= shift.note || ""
+
+                    .form-actions
+                        button.add-button(type="submit") Lưu thay đổi
+                        a.edit(href="/shifts") Quay lại

@@ -1,0 +1,67 @@
+
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Thêm nhân viên - Staff Shift
+        link(rel="stylesheet" href="/css/dashboard.css")
+        link(rel="stylesheet" href="/css/employees.css")
+    body
+        .sidebar
+            .brand
+                span 🕒
+                h2 STAFF SHIFT
+            .menu
+                a(href="/dashboard") 🏠 Tổng quan
+                a.active(href="/employees") 👥 Nhân viên
+                a(href="/shifts") 📅 Ca làm việc
+                a(href="/attendance") 📋 Chấm công
+                a(href="/requests") 🔄 Yêu cầu
+            .logout
+                a(href="/logout") 🚪 Đăng xuất
+
+        main.content
+            header.topbar
+                div
+                    h1 Thêm nhân viên
+                    p Nhập thông tin nhân viên mới
+
+            section.employee-box
+                h2.form-title Thông tin nhân viên
+
+                if error
+                    .message.error-message= error
+
+                form.employee-form(method="POST" action="/employees/new")
+                    .form-group
+                        label(for="fullName") Họ và tên *
+                        input#fullName(type="text" name="fullName" placeholder="Nhập họ và tên" required)
+
+                    .form-group
+                        label(for="username") Tên đăng nhập *
+                        input#username(type="text" name="username" placeholder="Tạo tên đăng nhập" required)
+
+                    .form-group
+                        label(for="password") Mật khẩu *
+                        input#password(type="password" name="password" placeholder="Tạo mật khẩu" required minlength="6")
+
+                    .form-group
+                        label(for="phone") Số điện thoại
+                        input#phone(type="tel" name="phone" placeholder="Nhập số điện thoại")
+
+                    .form-group
+                        label(for="email") Email
+                        input#email(type="email" name="email" placeholder="Nhập email")
+
+                    .form-group
+                        label(for="position") Chức vụ
+                        input#position(type="text" name="position" placeholder="Ví dụ: Nhân viên bán hàng")
+
+                    .form-group
+                        label(for="address") Địa chỉ
+                        input#address(type="text" name="address" placeholder="Nhập địa chỉ")
+
+                    .form-actions
+                        a.cancel-button(href="/employees") Hủy
+                        button.save-button(type="submit") Lưu nhân viên

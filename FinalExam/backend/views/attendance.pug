@@ -1,0 +1,120 @@
+
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Chấm công - Staff Shift
+    link(rel="stylesheet" href="/css/dashboard.css")
+    link(rel="stylesheet" href="/css/attendance.css")
+
+  body
+    // SIDEBAR
+    aside.sidebar
+      .brand
+        span 🕒
+        h2 STAFF SHIFT
+
+      nav.menu
+        a(href="/dashboard") 🏠 Tổng quan
+        a(href="/employees") 👥 Nhân viên
+        a(href="/shifts") 📅 Ca làm việc
+        a.active(href="/attendance") 📋 Chấm công
+        a(href="/requests") 🔄 Yêu cầu
+
+      .logout
+        a(href="/logout") 🚪 Đăng xuất
+
+    // MAIN CONTENT
+    main.content
+      header.topbar
+        h2 Quản lý chấm công
+        .account
+          span Xin chào, #{user.username}
+
+      section.attendance-container
+        .page-heading
+          h1 📋 Quản lý chấm công
+          p Theo dõi thời gian vào ca và tan ca của nhân viên.
+
+        // FILTER
+        .filter-card
+          h3 Bộ lọc chấm công
+
+          form.filter-form(method="GET" action="/attendance")
+            .filter-group
+              label(for="date") Ngày chấm công
+              input#date(type="date" name="date" value=filters.date)
+
+            .filter-group
+              label(for="employeeId") Nhân viên
+              select#employeeId(name="employeeId")
+                option(value="") Tất cả nhân viên
+                each employee in employees
+                  option(
+                    value=employee._id
+                    selected=filters.employeeId === employee._id.toString()
+                  ) #{employee.fullName}
+
+            .filter-group
+              label(for="status") Trạng thái
+              select#status(name="status")
+                option(value="") Tất cả trạng thái
+                option(value="present" selected=filters.status === "present") Có mặt
+                option(value="late" selected=filters.status === "late") Đi trễ
+                option(value="absent" selected=filters.status === "absent") Vắng mặt
+
+            .filter-actions
+              button.btn-filter(type="submit") Lọc dữ liệu
+              a.btn-reset(href="/attendance") Xóa lọc
+
+        // ATTENDANCE TABLE
+        .table-card
+          .table-heading
+            h3 Danh sách chấm công
+            span #{attendances.length} bản ghi
+
+          .table-wrapper
+            table
+              thead
+                tr
+                  th STT
+                  th Nhân viên
+                  th Ca làm
+                  th Ngày
+                  th Giờ vào
+                  th Giờ ra
+                  th Trạng thái
+
+              tbody
+                if attendances.length > 0
+                  each attendance, index in attendances
+                    tr
+                      td #{index + 1}
+                      td.employee-name #{attendance.employeeName}
+                      td #{attendance.shiftName}
+                      td
+                        if attendance.checkIn && attendance.checkIn.time
+                          | #{new Date(attendance.checkIn.time).toLocaleDateString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh"})}
+                        else
+                          | -
+                      td
+                        if attendance.checkIn && attendance.checkIn.time
+                          | #{new Date(attendance.checkIn.time).toLocaleTimeString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh"})}
+                        else
+                          | Chưa vào ca
+                      td
+                        if attendance.checkOut && attendance.checkOut.time
+                          | #{new Date(attendance.checkOut.time).toLocaleTimeString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh"})}
+                        else
+                          | Chưa tan ca
+                      td
+                        if attendance.status === "present"
+                          span.status.present Có mặt
+                        else if attendance.status === "late"
+                          span.status.late Đi trễ
+                        else
+                          span.status.absent Vắng mặt
+                else
+                  tr
+                    td.empty-data(colspan="7") Chưa có dữ liệu chấm công.

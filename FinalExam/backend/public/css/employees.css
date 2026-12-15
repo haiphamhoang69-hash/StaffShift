@@ -1,0 +1,191 @@
+
+.employee-box {
+    background: white;
+    padding: 25px;
+    border-radius: 12px;
+}
+
+.box-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    gap: 15px;
+}
+
+.box-header h2 {
+    font-size: 20px;
+}
+
+.add-button {
+    background: #2563eb;
+    color: white;
+    padding: 11px 16px;
+    border-radius: 7px;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.search-form {
+    display: flex;
+    gap: 10px;
+    margin-bottom: 20px;
+}
+
+.search-form input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+}
+
+.search-form button {
+    background: #2563eb;
+    color: white;
+    border: none;
+    padding: 0 20px;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.table-wrapper {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 750px;
+}
+
+th, td {
+    padding: 14px 12px;
+    border-bottom: 1px solid #e2e8f0;
+    text-align: left;
+    font-size: 13px;
+}
+
+th {
+    background: #f8fafc;
+    color: #475569;
+}
+
+.status {
+    padding: 6px 9px;
+    border-radius: 20px;
+    font-size: 12px;
+    background: #dcfce7;
+    color: #15803d;
+}
+
+.status.inactive {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.actions {
+    white-space: nowrap;
+}
+
+.actions a, .actions button {
+    display: inline-block;
+    border: none;
+    padding: 7px 10px;
+    border-radius: 5px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 12px;
+}
+
+.edit {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+.delete {
+    background: #fee2e2;
+    color: #b91c1c;
+}
+
+.actions form {
+    display: inline;
+}
+
+.empty {
+    text-align: center;
+    color: #64748b;
+}
+
+.message {
+    background: #dcfce7;
+    color: #15803d;
+    padding: 12px;
+    border-radius: 7px;
+    margin-bottom: 20px;
+}
+
+.form-title {
+    margin-bottom: 25px;
+}
+
+.employee-form {
+    max-width: 650px;
+}
+
+.employee-form .form-group {
+    margin-bottom: 18px;
+}
+
+.employee-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-size: 14px;
+    font-weight: bold;
+    color: #334155;
+}
+
+.employee-form input {
+    width: 100%;
+    padding: 13px;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    outline: none;
+    font-size: 14px;
+}
+
+.employee-form input:focus {
+    border-color: #2563eb;
+}
+
+.form-actions {
+    display: flex;
+    justify-content: flex-end;
+    gap: 12px;
+    margin-top: 25px;
+}
+
+.cancel-button,
+.save-button {
+    padding: 12px 20px;
+    border: none;
+    border-radius: 7px;
+    text-decoration: none;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.cancel-button {
+    background: #e2e8f0;
+    color: #334155;
+}
+
+.save-button {
+    background: #2563eb;
+    color: white;
+}
+
+.error-message {
+    background: #fee2e2;
+    color: #b91c1c;
+}

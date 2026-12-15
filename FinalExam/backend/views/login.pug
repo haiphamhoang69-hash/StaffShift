@@ -1,0 +1,34 @@
+
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Đăng nhập - Staff Shift
+        link(rel="stylesheet" href="/css/login.css")
+    body
+        .login-container
+            .login-card
+                .logo
+                    span.icon 🕒
+                    h1 STAFF SHIFT
+                    p HỆ THỐNG QUẢN LÝ CA LÀM VIỆC
+
+                h2 Đăng nhập
+                p.subtitle Chào mừng bạn quay trở lại!
+
+                form(action="/web/login" method="POST")
+                    .form-group
+                        label(for="username") Tên đăng nhập
+                        input#username(type="text" name="username" placeholder="Nhập tên đăng nhập" required)
+
+                    .form-group
+                        label(for="password") Mật khẩu
+                        input#password(type="password" name="password" placeholder="Nhập mật khẩu" required)
+
+                    if error
+                        p.error= error
+
+                    button(type="submit") ĐĂNG NHẬP
+
+                p.footer © 2026 STAFF SHIFT

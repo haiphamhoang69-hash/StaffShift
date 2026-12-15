@@ -1,0 +1,97 @@
+
+doctype html
+html(lang="vi")
+    head
+        meta(charset="UTF-8")
+        meta(name="viewport" content="width=device-width, initial-scale=1.0")
+        title Quản lý nhân viên - Staff Shift
+        link(rel="stylesheet" href="/css/dashboard.css")
+        link(rel="stylesheet" href="/css/employees.css")
+
+    body
+        .sidebar
+            .brand
+                span 🕒
+                h2 STAFF SHIFT
+
+            .menu
+                a(href="/dashboard") 🏠 Tổng quan
+                a.active(href="/employees") 👥 Nhân viên
+                a(href="/shifts") 📅 Ca làm việc
+                a(href="/attendance") 📋 Chấm công
+                a(href="/requests") 🔄 Yêu cầu
+
+            .logout
+                a(href="/logout") 🚪 Đăng xuất
+
+        main.content
+            header.topbar
+                div
+                    h1 Quản lý nhân viên
+                    p Thêm, sửa và quản lý thông tin nhân viên
+
+                .account
+                    span.avatar 👤
+                    div
+                        strong= user.username
+                        small Quản trị viên
+
+            if message
+                .message= message
+
+            section.employee-box
+                .box-header
+                    h2 Danh sách nhân viên
+                    a.add-button(href="/employees/new") + Thêm nhân viên
+
+                form.search-form(method="GET" action="/employees")
+                    input(
+                        type="text"
+                        name="q"
+                        placeholder="Tìm theo tên hoặc số điện thoại..."
+                        value=keyword || ""
+                    )
+                    button(type="submit") Tìm kiếm
+
+                .table-wrapper
+                    table
+                        thead
+                            tr
+                                th STT
+                                th Họ và tên
+                                th Số điện thoại
+                                th Email
+                                th Chức vụ
+                                th Trạng thái
+                                th Thao tác
+
+                        tbody
+                            if employees && employees.length > 0
+                                each employee, index in employees
+                                    tr
+                                        td= index + 1
+                                        td= employee.fullName
+                                        td= employee.phone || "-"
+                                        td= employee.email || "-"
+                                        td= employee.position || "-"
+
+                                        td
+                                            span.status(class=employee.status)
+                                                = employee.status === "active" ? "Đang làm" : "Đã nghỉ"
+
+                                        td.actions
+                                            a.edit(href="/employees/edit/" + employee._id) Sửa
+
+                                            if employee.status === "active"
+                                                form(
+                                                    method="POST"
+                                                    action="/employees/delete/" + employee._id
+                                                    onsubmit="return confirm('Bạn có chắc muốn ngừng hoạt động nhân viên này?')"
+                                                )
+                                                    button.delete(type="submit") Xóa
+                                            else
+                                                span Đã ngừng hoạt động
+
+                            else
+                                tr
+                                    td.empty(colspan="7") Chưa có nhân viên nào.

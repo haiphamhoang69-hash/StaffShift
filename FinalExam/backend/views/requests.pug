@@ -1,0 +1,110 @@
+
+doctype html
+html(lang="vi")
+  head
+    meta(charset="UTF-8")
+    meta(name="viewport" content="width=device-width, initial-scale=1.0")
+    title Quản lý yêu cầu - Staff Shift
+    link(rel="stylesheet" href="/css/dashboard.css")
+    link(rel="stylesheet" href="/css/requests.css")
+
+  body
+    aside.sidebar
+      .brand
+        span 🕒
+        h2 STAFF SHIFT
+
+      nav.menu
+        a(href="/dashboard") 🏠 Tổng quan
+        a(href="/employees") 👥 Nhân viên
+        a(href="/shifts") 📅 Ca làm việc
+        a(href="/attendance") 📋 Chấm công
+        a.active(href="/requests") 🔄 Yêu cầu
+
+      .logout
+        a(href="/logout") 🚪 Đăng xuất
+
+    main.content
+      header.topbar
+        div
+          h2 Quản lý yêu cầu
+          p Theo dõi yêu cầu đổi ca và xin nghỉ phép
+        .account
+          span Xin chào, #{user.username}
+
+      section.request-container
+        .page-heading
+          h1 🔄 Quản lý yêu cầu
+          p Xem xét và xử lý yêu cầu từ nhân viên.
+
+        .request-summary
+          .summary-card
+            span Tổng yêu cầu
+            strong= requests.length
+          .summary-card
+            span Đang chờ
+            strong= requests.filter(r => r.status === "pending").length
+          .summary-card
+            span Đã duyệt
+            strong= requests.filter(r => r.status === "approved").length
+          .summary-card
+            span Từ chối
+            strong= requests.filter(r => r.status === "rejected").length
+
+        .request-list
+          if requests.length > 0
+            each request in requests
+              .request-card
+                .request-header
+                  div
+                    h3= request.employeeName || "Nhân viên"
+                    span.request-type
+                      if request.requestType === "swap"
+                        | 🔄 Yêu cầu đổi ca
+                      else
+                        | 📝 Yêu cầu xin nghỉ phép
+
+                  if request.status === "pending"
+                    span.status.pending Đang chờ
+                  else if request.status === "approved"
+                    span.status.approved Đã duyệt
+                  else if request.status === "rejected"
+                    span.status.rejected Đã từ chối
+                  else
+                    span.status.cancelled Đã hủy
+
+                .request-details
+                  p
+                    strong Ca làm:
+                    |  #{request.shiftName || "Chưa xác định"}
+                  if request.requestType === "swap"
+                    p
+                      strong Nhân viên muốn đổi cùng:
+                      |  #{request.targetEmployeeName || "Chưa chọn"}
+                  p
+                    strong Lý do:
+                    |  #{request.reason}
+                  p
+                    strong Ngày gửi:
+                    |  #{request.createdAt ? new Date(request.createdAt).toLocaleString("vi-VN", {timeZone: "Asia/Ho_Chi_Minh"}) : "-"}
+
+                  if request.adminNote
+                    p.admin-note
+                      strong Ghi chú Admin:
+                      |  #{request.adminNote}
+
+                if request.status === "pending"
+                  .request-actions
+                    form(method="POST" action="/requests/approve/" + request._id)
+                      input(type="text" name="adminNote" placeholder="Ghi chú khi duyệt (không bắt buộc)")
+                      button.btn-approve(type="submit") ✓ Duyệt yêu cầu
+
+                    form(method="POST" action="/requests/reject/" + request._id)
+                      input(type="text" name="adminNote" placeholder="Lý do từ chối (không bắt buộc)")
+                      button.btn-reject(type="submit") ✕ Từ chối
+
+          else
+            .empty-state
+              span 📭
+              h3 Chưa có yêu cầu nào
+              p Hiện tại chưa có yêu cầu đổi ca hoặc xin nghỉ phép.

@@ -1,0 +1,141 @@
+
+.attendance-container {
+    padding: 25px;
+}
+
+.page-heading {
+    margin-bottom: 25px;
+}
+
+.page-heading h1 {
+    color: #243247;
+    font-size: 26px;
+    margin-bottom: 8px;
+}
+
+.page-heading p {
+    color: #7b8798;
+}
+
+.employee-info {
+    display: flex;
+    gap: 40px;
+    background: white;
+    padding: 20px;
+    border-radius: 12px;
+    margin-bottom: 22px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.employee-info div {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.employee-info span {
+    color: #7b8798;
+    font-size: 13px;
+}
+
+.employee-info strong {
+    color: #243247;
+}
+
+.table-card {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.05);
+}
+
+.table-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+.table-heading h3 {
+    color: #243247;
+}
+
+.table-heading span {
+    color: #7b8798;
+    font-size: 13px;
+}
+
+.table-wrapper {
+    width: 100%;
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+thead {
+    background: #f5f7fb;
+}
+
+th, td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #edf0f4;
+    font-size: 14px;
+}
+
+th {
+    color: #536176;
+    font-weight: 600;
+}
+
+td {
+    color: #687589;
+}
+
+.status {
+    display: inline-block;
+    padding: 7px 11px;
+    border-radius: 20px;
+    font-size: 12px;
+    white-space: nowrap;
+}
+
+.status.present {
+    color: #218653;
+    background: #e1f7eb;
+}
+
+.status.late {
+    color: #b7791f;
+    background: #fff4d6;
+}
+
+.status.absent {
+    color: #c0392b;
+    background: #fde8e7;
+}
+
+.empty-data {
+    text-align: center;
+    padding: 35px;
+    color: #8792a3;
+}
+
+@media (max-width: 600px) {
+    .attendance-container {
+        padding: 15px;
+    }
+
+    .employee-info {
+        flex-direction: column;
+        gap: 15px;
+    }
+
+    .table-card {
+        padding: 15px;
+    }
+}
